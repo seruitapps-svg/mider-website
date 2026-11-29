@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mider.my.id/sitemap.xml
