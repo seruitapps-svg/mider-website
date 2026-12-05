@@ -1,64 +1,129 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#087456">
-<title>Mider — Aplikasi Layanan Lokal Lampung</title>
-<meta name="description" content="Mider menghubungkan kebutuhan harian di Lampung: Mider Now, Mider Car, Nebeng, Food, Kirim Paket, Belanja, Jasa Suruh, dan Digistore.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root{--green:#087456;--green-dark:#075b45;--yellow:#ffe600;--cream:#f3f6ef;--ink:#17191a;--red:#ff4055;--blue:#3498db;--orange:#ffa900;--purple:#a45bc0;--line:3px solid var(--ink);--shadow:5px 5px 0 var(--ink)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{background:var(--green);color:#fff;border-bottom:var(--line);position:relative;z-index:5}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{font:48px/1 Bangers,cursive;letter-spacing:1px;color:var(--yellow);-webkit-text-stroke:1.2px var(--ink);text-shadow:2px 2px 0 var(--ink)}.brand-tag{display:block;color:#fff;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.navlinks{display:flex;gap:26px;font-size:13px;font-weight:800}.navlinks a:hover{color:var(--yellow)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border:var(--line);border-radius:15px;background:var(--yellow);color:var(--ink);font-weight:900;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.btn.dark{background:var(--ink);color:#fff}.btn.green{background:#20c779;color:#fff}
-.hero{background:var(--green);color:#fff;padding:64px 0 78px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:480px;height:480px;border:2px dashed #ffffff35;border-radius:50%;right:-180px;top:-210px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:7px 13px;font-size:11px;font-weight:900;letter-spacing:.7px;box-shadow:3px 3px 0 var(--ink)}h1{font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-2px;margin:22px 0 18px;font-weight:900}h1 span{color:var(--yellow)}.hero-copy{font-size:16px;line-height:1.8;color:#e0f2eb;max-width:570px}.hero-actions{display:flex;flex-wrap:wrap;gap:15px;margin:28px 0 18px}.hero-note{font-size:11px;color:#c4e3d7;font-weight:700}
-.app-frame{width:min(100%,370px);margin:auto;background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:34px;padding:9px;box-shadow:10px 10px 0 var(--ink);transform:rotate(1deg)}.app-screen{border-radius:24px;overflow:hidden;background:var(--cream)}.app-top{background:var(--green);padding:17px 17px 25px;color:#fff}.app-topline{display:flex;align-items:center;justify-content:space-between}.app-word{font:32px Bangers;color:var(--yellow);-webkit-text-stroke:.7px var(--ink);text-shadow:1px 2px var(--ink)}.app-loc{font-size:10px;font-weight:800;color:#e2f4eb;margin-top:8px}.wallet{background:var(--yellow);padding:12px;border:3px solid var(--ink);border-radius:20px;margin:-12px 12px 13px;position:relative;box-shadow:3px 3px 0 var(--ink)}.wallet-inner{background:white;border:2px solid var(--ink);border-radius:15px;padding:12px;display:flex;justify-content:space-between;gap:8px}.wallet strong{font-size:12px}.wallet small{display:block;color:#73777a;font-size:9px;font-weight:800}.wallet b{font-size:15px}.mini-actions{display:flex;gap:8px;margin-top:9px}.mini-actions span{flex:1;text-align:center;border:2px solid var(--ink);border-radius:999px;padding:7px 4px;font-size:9px;font-weight:900;background:var(--blue);color:white}.mini-actions span+span{background:var(--orange);color:var(--ink)}.app-content{padding:7px 12px 15px}.app-label{display:inline-block;background:var(--yellow);border:2px solid var(--ink);border-radius:9px;padding:6px 10px;font-size:10px;font-weight:900;margin:4px 0 10px}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px 7px;background:#fff;border:2px solid var(--ink);border-radius:17px;padding:13px 7px}.service{text-align:center;font-size:9px;font-weight:900}.service-icon{width:43px;height:43px;border:3px solid var(--ink);border-radius:15px;margin:0 auto 5px;display:grid;place-items:center;font-size:19px;box-shadow:2px 2px 0 var(--ink)}.s-blue{background:var(--blue);color:#fff}.s-green{background:#20c779;color:#fff}.s-yellow{background:var(--yellow)}.s-purple{background:var(--purple);color:#fff}.s-red{background:var(--red);color:#fff}.s-orange{background:var(--orange)}.s-lilac{background:#a9a4fa;color:#fff}
-.section{padding:76px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 34px}.kicker{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--green)}h2{font-size:clamp(27px,4vw,40px);line-height:1.12;letter-spacing:-1.2px;margin:9px 0 12px;font-weight:900}.section-head p{color:#59615d;line-height:1.7;font-size:14px}.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.service-card{background:#fff;border:var(--line);border-radius:20px;padding:19px 15px;box-shadow:var(--shadow);min-height:170px}.service-card .service-icon{width:50px;height:50px;margin:0 0 17px;font-size:22px}.service-card h3{font-size:15px;margin:0 0 7px;font-weight:900}.service-card p{font-size:12px;color:#606763;line-height:1.6;margin:0}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{background:#fff;border:var(--line);border-radius:19px;padding:23px;box-shadow:var(--shadow)}.feature-mark{width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:13px;background:var(--yellow);font-size:20px;margin-bottom:14px}.feature h3{font-size:16px;margin:0 0 8px}.feature p{font-size:13px;color:#5c645f;line-height:1.7;margin:0}
-.download{background:var(--yellow);border:var(--line);border-radius:28px;padding:38px;box-shadow:8px 8px 0 var(--ink);display:flex;align-items:center;justify-content:space-between;gap:28px}.download p{margin:0;color:#4d5550;font-size:14px;line-height:1.7}.download h2{margin-top:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}.step{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px}.step b{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;background:var(--green);color:#fff;margin-bottom:12px}.step h3{font-size:14px;margin:0 0 6px}.step p{font-size:12px;color:#626a65;line-height:1.6;margin:0}
-footer{background:var(--green-dark);color:#fff;padding:35px 0 25px;border-top:var(--line)}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.foot strong{font:32px Bangers;color:var(--yellow);-webkit-text-stroke:.6px var(--ink)}.footlinks{display:flex;gap:17px;flex-wrap:wrap;font-size:11px;font-weight:700;color:#d9eee6}.copyright{text-align:center;border-top:1px solid #ffffff2c;margin-top:24px;padding-top:18px;color:#b7d7ca;font-size:11px}
-@media(max-width:800px){.navlinks{display:none}.hero{padding:45px 0 58px}.hero-grid{grid-template-columns:1fr;gap:38px}.hero-copy{font-size:14px}.app-frame{max-width:330px}.services{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}.download{align-items:flex-start;flex-direction:column;padding:27px}.steps{grid-template-columns:1fr}.section{padding:55px 0}}
-@media(max-width:420px){.wrap{width:calc(100% - 28px)}.nav{min-height:68px}.brand-mark{font-size:40px}.nav>.btn{padding:10px 13px;font-size:12px}.hero-actions .btn{width:100%}.services{gap:12px}.service-card{min-height:160px;padding:15px 12px}.foot{align-items:flex-start;flex-direction:column}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7f1d1d" />
+  <title>Mider Jastip Lampung — Jastip, Jasa Suruh, Kirim Barang & Antar Lokal</title>
+  <meta name="description" content="Download aplikasi Mider Jastip Lampung. Layanan jastip belanja, jasa suruh harian, kirim paket cepat, dan antar jemput lokal di Lampung." />
+  <link rel="icon" type="image/webp" href="/assets/mider-logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .lampung-hero-bg {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(153, 27, 27, 0.11) 0%, transparent 45%),
+        linear-gradient(180deg, #fffbeb 0%, #ffffff 72%);
+    }
+    .tapis-strip {
+      height: 14px;
+      background-color: #1c1917;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14' viewBox='0 0 48 14'%3E%3Cpolygon points='12,2 22,12 2,12' fill='%23d97706'/%3E%3Cpolygon points='12,6 17,12 7,12' fill='%23b91c1c'/%3E%3Cpolygon points='36,2 46,12 26,12' fill='%23eab308'/%3E%3Cpolygon points='36,6 41,12 31,12' fill='%23991b1b'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+  </style>
 </head>
-<body>
-<header><div class="wrap nav">
-<a class="brand" href="/"><span class="brand-mark">MIDER!</span><span class="brand-tag">Aplikasi layanan lokal</span></a>
-<nav class="navlinks"><a href="#layanan">Layanan</a><a href="#keunggulan">Keunggulan</a><a href="#download">Cara Instal</a></nav>
-<a class="btn" href="https://github.com/seruitapps-svg/seruitjastip/releases/download/apk-26/mider.apk">Unduh Aplikasi ↓</a>
-</div></header>
-<main>
-<section class="hero"><div class="wrap hero-grid">
-<div><span class="eyebrow">● DIBIKIN ASYIK AJA!</span>
-<h1>Semua urusan lokal, <span>beres bareng Mider.</span></h1>
-<p class="hero-copy">Butuh antar jemput, titip belanja, pesan makanan, kirim paket, atau bantuan urusan harian? Pilih layanan Mider langsung dari satu aplikasi.</p>
-<div class="hero-actions"><a class="btn" href="https://github.com/seruitapps-svg/seruitjastip/releases/download/apk-26/mider.apk">Download APK Mider</a><a class="btn dark" href="#layanan">Lihat Layanan</a></div>
-<div class="hero-note">MIDER NOW • MIDER CAR • NEBENG • FOOD • DAN LAINNYA</div></div>
-<div class="app-frame" aria-label="Pratinjau tampilan aplikasi Mider"><div class="app-screen">
-<div class="app-top"><div class="app-topline"><span class="app-word">MIDER!</span><span style="background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:5px 10px;font-size:9px;font-weight:900">APPS</span></div><div class="app-loc">📍 Kel. Tejoagung · Lampung</div></div>
-<div class="wallet"><div class="wallet-inner"><div><small>SALDO MIDER</small><b>••••••••</b></div><div style="border-left:2px solid #ddd;padding-left:12px"><small>POIN</small><b>2　＋</b></div></div><div class="mini-actions"><span>⊕ TOP UP</span><span>▣ VOUCHER</span></div></div>
-<div class="app-content"><div class="app-label">⚡ MENU UTAMA</div><div class="service-grid">
-<div class="service"><div class="service-icon s-blue">🏍</div>Mider Now</div><div class="service"><div class="service-icon s-green">🚙</div>Mider Car</div><div class="service"><div class="service-icon s-yellow">🚘</div>Nebeng</div><div class="service"><div class="service-icon s-purple">🍴</div>Food</div>
-<div class="service"><div class="service-icon s-red">📦</div>Kirim Paket</div><div class="service"><div class="service-icon s-green">🛍</div>Belanja</div><div class="service"><div class="service-icon s-orange">🤝</div>Jasa Suruh</div><div class="service"><div class="service-icon s-lilac">🏪</div>Digistore</div>
-</div></div></div></div>
-</div></section>
-<section class="section" id="layanan"><div class="wrap"><div class="section-head"><span class="kicker">PILIH YANG KAMU BUTUHKAN</span><h2>Satu aplikasi, banyak layanan.</h2><p>Menu layanan Mider dirancang agar kebutuhan harian lebih mudah ditemukan dan dipesan.</p></div>
-<div class="services">
-<article class="service-card"><div class="service-icon s-blue">🏍</div><h3>Mider Now</h3><p>Layanan antar jemput menggunakan motor untuk perjalanan lokal.</p></article>
-<article class="service-card"><div class="service-icon s-green">🚙</div><h3>Mider Car</h3><p>Perjalanan lokal dengan layanan kendaraan mobil.</p></article>
-<article class="service-card"><div class="service-icon s-yellow">🚘</div><h3>Nebeng</h3><p>Temukan perjalanan bersama dan layanan titip barang.</p></article>
-<article class="service-card"><div class="service-icon s-purple">🍴</div><h3>Food</h3><p>Pesan makanan dari resto dan mitra kuliner.</p></article>
-<article class="service-card"><div class="service-icon s-red">📦</div><h3>Kirim Paket</h3><p>Kirim barang dan paket untuk kebutuhan sehari-hari.</p></article>
-<article class="service-card"><div class="service-icon s-green">🛍</div><h3>Belanja</h3><p>Titip belanja kebutuhan dari toko pilihan.</p></article>
-<article class="service-card"><div class="service-icon s-orange">🤝</div><h3>Jasa Suruh</h3><p>Minta bantuan untuk tugas dan keperluan praktis.</p></article>
-<article class="service-card"><div class="service-icon s-lilac">🏪</div><h3>Digistore</h3><p>Temukan kebutuhan produk digital dalam satu tempat.</p></article>
-</div></div></section>
-<section class="section" id="keunggulan" style="background:#e8eee7;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)"><div class="wrap"><div class="section-head"><span class="kicker">DIBIKIN ASYIK AJA!</span><h2>Praktis dari satu aplikasi.</h2><p>Kenali layanan, tentukan kebutuhan, lalu lanjutkan pesanan lewat aplikasi Mider.</p></div>
-<div class="features"><article class="feature"><div class="feature-mark">⌕</div><h3>Menu mudah ditemukan</h3><p>Delapan layanan utama ditampilkan dengan ikon dan warna yang mudah dikenali.</p></article><article class="feature"><div class="feature-mark">⌖</div><h3>Berbasis kebutuhan lokal</h3><p>Mider menghadirkan pilihan layanan untuk aktivitas dan kebutuhan masyarakat sekitar.</p></article><article class="feature"><div class="feature-mark">↗</div><h3>Terhubung dalam satu app</h3><p>Beralih dari transportasi ke makanan, belanja, pengiriman, dan jasa tanpa berpindah aplikasi.</p></article></div></div></section>
-<section class="section" id="download"><div class="wrap"><div class="download"><div><span class="kicker">MULAI PAKAI MIDER</span><h2>Siap bikin urusan lebih mudah?</h2><p>Unduh aplikasi Mider untuk Android melalui tautan rilis resmi, lalu pasang file APK di perangkatmu.</p></div><a class="btn dark" href="https://github.com/seruitapps-svg/seruitjastip/releases/download/apk-26/mider.apk">Unduh APK ↓</a></div>
-<div class="steps"><article class="step"><b>1</b><h3>Unduh APK</h3><p>Tekan tombol unduh dan tunggu file Mider selesai diunduh.</p></article><article class="step"><b>2</b><h3>Buka file</h3><p>Buka file APK dari notifikasi unduhan atau folder Download.</p></article><article class="step"><b>3</b><h3>Pasang aplikasi</h3><p>Ikuti petunjuk Android untuk menyelesaikan instalasi, lalu buka Mider.</p></article></div></div></section>
-</main>
-<footer><div class="wrap"><div class="foot"><div><strong>MIDER!</strong><div style="font-size:11px;color:#cce4da">Dibikin asyik aja. Layanan lokal Lampung.</div></div><div class="footlinks"><a href="/syarat-ketentuan/">Syarat & Ketentuan</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a><a href="/kontak/">Kontak</a><a href="mailto:admin@mider.my.id">Email Mider</a></div></div><div class="copyright">© 2026 Mider. Semua hak dilindungi.</div></div></footer>
-</body></html>
+<body class="bg-white text-stone-800 antialiased selection:bg-amber-500 selection:text-stone-950">
+  <div class="tapis-strip" aria-hidden="true"></div>
+
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-amber-900/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <img src="/assets/mider-logo.webp" alt="Logo Mider" class="w-11 h-11 object-contain drop-shadow-sm">
+        <div class="leading-none">
+          <span class="font-extrabold text-xl tracking-tight text-stone-900">Mider Jastip</span>
+          <span class="block text-[10px] font-bold uppercase tracking-widest text-amber-700">Lokal Lampung</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-600">
+        <a href="#keunggulan" class="hover:text-red-800 transition">Keunggulan</a>
+        <a href="#fitur-layanan" class="hover:text-red-800 transition">Layanan</a>
+        <a href="#cara-instal" class="hover:text-red-800 transition">Cara Instal</a>
+      </nav>
+      <a href="https://github.com/seruitapps-svg/seruitjastip/releases/download/apk-26/mider.apk" class="inline-flex items-center gap-2 bg-red-800 hover:bg-red-900 text-amber-50 text-sm font-bold px-4 py-2 rounded-full shadow-sm border border-amber-400/30 transition">
+        <span>Unduh App</span>
+        <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <section class="lampung-hero-bg relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+    <svg class="hidden lg:block absolute -right-10 top-10 w-64 h-64 text-amber-500/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+      <path d="M100 10 L190 100 L100 190 L10 100 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+      <path d="M100 35 L165 100 L100 165 L35 100 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+      <polygon points="100,60 140,100 100,140 60,100"/>
+    </svg>
+    <div class="max-w-5xl mx-auto grid md:grid-cols-12 gap-10 items-center relative z-10">
+      <div class="md:col-span-7 text-center md:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-900/10 border border-amber-600/30 text-red-900 text-xs font-bold mb-5"><span class="w-2 h-2 rounded-full bg-amber-600"></span>Tabik Pun! Jastip & Jasa Suruh Lokal Lampung</div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-stone-900 leading-tight tracking-tight mb-4">Lagi Sibuk? <span class="text-red-800">Titip Beli</span>, <span class="text-amber-700">Jasa Suruh</span> & Kirim Lokal Aja di Mider.</h1>
+        <p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-8 max-w-xl mx-auto md:mx-0">Dari titip jajan & belanja harian, jasa suruh ambil/urus keperluan mendadak, kirim paket antar titik, sampai antar jemput di Lampung—semua praktis dalam satu aplikasi.</p>
+        <div id="download" class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3.5">
+          <a href="https://github.com/seruitapps-svg/seruitjastip/releases/download/apk-26/mider.apk" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-red-800 to-red-900 hover:from-red-900 hover:to-stone-900 active:scale-[0.99] text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-red-900/20 border border-amber-400/40 transition">
+            <svg class="w-6 h-6 shrink-0 text-amber-300" fill="currentColor" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+            <div class="text-left"><div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">Gratis untuk Android</div><div class="text-base leading-tight">Download APK Mider</div></div>
+          </a>
+          <a href="#cara-instal" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-50 text-stone-800 font-semibold px-6 py-4 rounded-2xl border border-amber-900/15 transition">Cara Instal</a>
+        </div>
+        <p class="mt-3.5 text-xs text-stone-500">Jastip • Jasa Suruh • Kirim Paket • Antar Jemput • Tarif Jelas Sejak Awal</p>
+      </div>
+
+      <div class="md:col-span-5 flex justify-center">
+        <div class="w-full max-w-[310px] bg-stone-950 rounded-[2.2rem] p-2.5 shadow-2xl border-4 border-stone-800">
+          <img src="/assets/mider-app-preview.webp" alt="Tampilan beranda aplikasi Mider: saldo, poin, dan delapan layanan utama" class="block w-full h-auto rounded-[1.65rem]" width="210" height="420" loading="eager" fetchpriority="high">
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tapis-strip" aria-hidden="true"></div>
+
+  <section id="keunggulan" class="py-16 px-4 sm:px-6 max-w-5xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12"><span class="text-xs font-extrabold uppercase tracking-widest text-amber-700">Kenapa Mider Jastip?</span><h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1 mb-3">Solusi Praktis Urusan Harian di Lampung</h2><p class="text-stone-600 text-sm sm:text-base">Mulai dari urusan titip belanja sampai butuh bantuan tenaga di lapangan, semua lebih mudah diatur.</p></div>
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl border border-amber-900/10 bg-amber-50/40"><div class="w-11 h-11 rounded-xl bg-red-900 text-amber-300 flex items-center justify-center text-xl mb-4">📝</div><h3 class="font-bold text-lg text-stone-900 mb-2">Fleksibel Sesuai Catatan</h3><p class="text-sm text-stone-600 leading-relaxed">Mau titip beli menu spesifik atau minta bantuan jasa suruh tertentu? Tinggal tulis rincian tugas dan lokasinya dengan jelas.</p></div>
+      <div class="p-6 rounded-2xl border border-amber-900/10 bg-amber-50/40"><div class="w-11 h-11 rounded-xl bg-amber-600 text-white flex items-center justify-center text-xl mb-4">🗺️</div><h3 class="font-bold text-lg text-stone-900 mb-2">Jarak & Ongkos Terukur</h3><p class="text-sm text-stone-600 leading-relaxed">Estimasi jarak dan tarif langsung dihitung otomatis sebelum pesanan dikirim agar tetap transparan dan ramah di kantong.</p></div>
+      <div class="p-6 rounded-2xl border border-amber-900/10 bg-amber-50/40"><div class="w-11 h-11 rounded-xl bg-stone-900 text-amber-300 flex items-center justify-center text-xl mb-4">📍</div><h3 class="font-bold text-lg text-stone-900 mb-2">Dekat dengan Warga Lokal</h3><p class="text-sm text-stone-600 leading-relaxed">Dirancang khusus menyesuaikan kebiasaan dan titik-titik aktivitas masyarakat di Lampung sehari-hari.</p></div>
+    </div>
+  </section>
+
+  <section id="fitur-layanan" class="py-16 px-4 sm:px-6 bg-stone-900 text-white">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12"><span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Layanan Lengkap</span><h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-3">Satu Aplikasi untuk Banyak Kebutuhan</h2><p class="text-stone-300 text-sm sm:text-base">Pilih layanan yang paling pas dengan situasi dan kesibukanmu hari ini.</p></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-stone-800/90 p-6 rounded-2xl border border-amber-400/20"><div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">01 • Jastip</div><h3 class="text-lg font-bold text-white mb-2">Titip Beli & Kuliner</h3><p class="text-sm text-stone-300 leading-relaxed">Titip beli makanan, minuman, jajanan, atau belanjaan pasar/minimarket tanpa perlu keluar rumah.</p></div>
+        <div class="bg-stone-800/90 p-6 rounded-2xl border border-amber-400/25 ring-1 ring-amber-400/15"><div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">02 • Jasa Suruh</div><h3 class="text-lg font-bold text-white mb-2">Bantu Urusan Harian</h3><p class="text-sm text-stone-300 leading-relaxed">Butuh bantuan ambil barang tertinggal, antre loket, antar berkas, atau keperluan mendadak lainnya? Bisa dibantu!</p></div>
+        <div class="bg-stone-800/90 p-6 rounded-2xl border border-amber-400/20"><div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">03 • Pengiriman</div><h3 class="text-lg font-bold text-white mb-2">Kirim Paket & Multi-Stop</h3><p class="text-sm text-stone-300 leading-relaxed">Kirim paket, pesanan online shop, atau dokumen ke satu maupun beberapa titik tujuan sekaligus.</p></div>
+        <div class="bg-stone-800/90 p-6 rounded-2xl border border-amber-400/20"><div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">04 • Mobilitas</div><h3 class="text-lg font-bold text-white mb-2">Antar Jemput Lokal</h3><p class="text-sm text-stone-300 leading-relaxed">Antar jemput ke kampus, kantor, stasiun, atau silaturahmi dengan rute yang jelas dan praktis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara-instal" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="bg-gradient-to-br from-red-950 via-red-900 to-stone-950 text-white rounded-3xl p-7 sm:p-10 shadow-xl border border-amber-400/30">
+      <div class="text-center max-w-xl mx-auto mb-8"><span class="text-xs font-bold uppercase tracking-widest text-amber-300">Panduan Pasang</span><h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-2">Cara Instal Mider di HP Android</h2><p class="text-sm text-red-100/90">Ikuti 3 langkah singkat berikut setelah mengunduh file APK.</p></div>
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="bg-black/25 rounded-2xl p-5 border border-amber-300/15"><div class="w-8 h-8 rounded-full bg-amber-400 text-stone-950 font-extrabold flex items-center justify-center text-sm mb-3">1</div><h3 class="font-bold text-base mb-1.5 text-amber-100">Unduh File APK</h3><p class="text-xs text-red-100/85 leading-relaxed">Tekan tombol <strong>Download APK Mider</strong> di halaman ini dan tunggu hingga proses unduhan selesai.</p></div>
+        <div class="bg-black/25 rounded-2xl p-5 border border-amber-300/15"><div class="w-8 h-8 rounded-full bg-amber-400 text-stone-950 font-extrabold flex items-center justify-center text-sm mb-3">2</div><h3 class="font-bold text-base mb-1.5 text-amber-100">Izinkan Instalasi</h3><p class="text-xs text-red-100/85 leading-relaxed">Buka file <code>mider.apk</code> yang terunduh. Jika muncul pop-up keamanan browser, pilih <strong>Setelan</strong> lalu aktifkan <strong>Izinkan dari sumber ini</strong>.</p></div>
+        <div class="bg-black/25 rounded-2xl p-5 border border-amber-300/15"><div class="w-8 h-8 rounded-full bg-amber-400 text-stone-950 font-extrabold flex items-center justify-center text-sm mb-3">3</div><h3 class="font-bold text-base mb-1.5 text-amber-100">Instal & Mulai Pesan</h3><p class="text-xs text-red-100/85 leading-relaxed">Klik <strong>Instal</strong>, buka aplikasi <strong>Mider</strong> di layar HP kamu, dan langsung buat pesanan jastip atau jasa suruhmu.</p></div>
+      </div>
+      <div class="mt-8 text-center"><a href="https://github.com/seruitapps-svg/seruitjastip/releases/download/apk-26/mider.apk" class="inline-flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold px-8 py-4 rounded-2xl shadow-lg transition"><span>Download APK Mider Sekarang</span><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg></a></div>
+    </div>
+  </section>
+
+  <div class="tapis-strip" aria-hidden="true"></div>
+  <footer class="bg-stone-50 py-8 px-4 sm:px-6 text-center text-sm text-stone-600">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-bold text-stone-800">Mider Jastip Lampung • Jastip, Jasa Suruh & Kirim Lokal</div>
+      <div class="flex items-center gap-5 text-xs"><a href="mailto:admin@mider.my.id" class="font-semibold text-red-800 hover:underline">Kontak Mider</a><span>•</span><span>© 2026 Mider Jastip</span></div>
+    </div>
+    <div class="mt-4 text-xs"><a class="hover:text-red-800" href="/syarat-ketentuan/">Syarat & Ketentuan</a><span class="mx-2">•</span><a class="hover:text-red-800" href="/kebijakan-privasi/">Kebijakan Privasi</a><span class="mx-2">•</span><a class="hover:text-red-800" href="/kontak/">Informasi Kontak</a></div>
+  </footer>
+</body>
+</html>
