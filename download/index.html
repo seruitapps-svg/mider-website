@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7f1d1d">
+  <title>Download & Pembaruan Mider — Versi Android Terbaru</title>
+  <meta name="description" content="Lihat versi terbaru aplikasi Mider, tanggal rilis, ukuran APK, catatan pembaruan, dan unduh APK Android resmi.">
+  <link rel="icon" type="image/webp" href="/assets/mider-logo-new.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:'Plus Jakarta Sans',sans-serif}.lampung-bg{background:radial-gradient(circle at 85% 15%,rgba(217,119,6,.15),transparent 45%),linear-gradient(180deg,#fffbeb 0%,#fff 75%)}</style>
+</head>
+<body class="min-h-screen bg-stone-50 text-stone-800 antialiased">
+  <header class="border-b border-amber-900/10 bg-white/95">
+    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-4">
+      <a href="/" class="flex items-center gap-2"><img src="/assets/mider-logo-new.webp" alt="Logo Mider" class="h-10 w-10 object-contain"><span class="font-extrabold text-stone-900">Mider Jastip</span></a>
+      <a href="/" class="text-sm font-bold text-red-800 hover:underline">Kembali ke Beranda</a>
+    </div>
+  </header>
+  <main class="lampung-bg min-h-[calc(100vh-120px)] px-4 py-10 sm:py-16">
+    <div class="mx-auto max-w-2xl">
+      <div class="mb-7 text-center">
+        <p class="text-xs font-extrabold uppercase tracking-[.2em] text-amber-700">Pusat Unduhan Resmi</p>
+        <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-stone-950 sm:text-4xl">Download & Pembaruan Mider</h1>
+        <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-stone-600">Periksa informasi rilis sebelum memasang aplikasi. Gunakan APK dari halaman resmi Mider ini.</p>
+      </div>
+      <section class="overflow-hidden rounded-3xl border border-amber-900/15 bg-white shadow-xl shadow-stone-900/5">
+        <div class="bg-gradient-to-r from-red-950 to-red-800 px-6 py-6 text-white sm:px-8">
+          <div class="flex items-center justify-between gap-3">
+            <div><p class="text-xs font-bold uppercase tracking-widest text-amber-300">Aplikasi Android</p><h2 class="mt-1 text-2xl font-extrabold">Mider</h2></div>
+            <img src="/assets/mider-logo-new.webp" alt="" class="h-16 w-16 rounded-2xl bg-white/10 p-1 object-contain">
+          </div>
+          <div class="mt-6 flex flex-wrap items-end justify-between gap-3">
+            <div><p class="text-xs text-red-100">Versi rilis terbaru</p><p id="version" class="mt-1 text-3xl font-extrabold">Memeriksa…</p></div>
+            <span id="release-status" class="rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold">Menghubungkan ke GitHub</span>
+          </div>
+        </div>
+        <div class="space-y-5 p-6 sm:p-8">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-amber-50 p-4"><p class="text-xs font-semibold text-stone-500">Tanggal rilis</p><p id="release-date" class="mt-1 text-sm font-extrabold text-stone-900">—</p></div>
+            <div class="rounded-2xl bg-amber-50 p-4"><p class="text-xs font-semibold text-stone-500">Ukuran APK</p><p id="apk-size" class="mt-1 text-sm font-extrabold text-stone-900">—</p></div>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-stone-900">Apa yang baru?</h3>
+            <div id="release-notes" class="mt-2 whitespace-pre-wrap rounded-xl border border-stone-200 bg-stone-50 p-4 text-sm leading-relaxed text-stone-700">Mengambil catatan rilis…</div>
+          </div>
+          <a id="download-button" href="https://raw.githubusercontent.com/seruitapps-svg/mider-downloads/main/mider.apk" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-red-800 px-6 py-4 text-center font-extrabold text-white shadow-lg shadow-red-900/15 transition hover:bg-red-900">
+            <span>Unduh APK Mider</span><span aria-hidden="true">↓</span>
+          </a>
+          <p id="download-help" class="text-center text-xs leading-relaxed text-stone-500">Setelah unduhan selesai, buka file APK dan ikuti konfirmasi instalasi Android.</p>
+          <div id="fallback-warning" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-relaxed text-amber-950"></div>
+          <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+            <button id="refresh-button" type="button" class="font-bold text-red-800 hover:underline">Periksa lagi</button>
+            <a href="https://github.com/seruitapps-svg/mider-downloads/releases" target="_blank" rel="noopener noreferrer" class="font-semibold text-stone-600 hover:text-red-800">Riwayat semua versi ↗</a>
+          </div>
+        </div>
+      </section>
+      <section class="mt-5 rounded-2xl border border-stone-200 bg-white p-5">
+        <h3 class="font-extrabold text-stone-900">Cara memperbarui Mider</h3>
+        <ol class="mt-3 list-inside list-decimal space-y-2 text-sm leading-relaxed text-stone-600">
+          <li>Tekan tombol Unduh APK Mider di atas.</li>
+          <li>Tunggu sampai unduhan selesai, lalu buka file APK.</li>
+          <li>Tekan Instal/Perbarui pada konfirmasi Android. Jangan hapus aplikasi lama terlebih dahulu.</li>
+          <li>Jika Android meminta izin instalasi dari sumber ini, aktifkan izin untuk browser yang digunakan lalu ulangi pemasangan.</li>
+        </ol>
+        <p class="mt-3 text-xs leading-relaxed text-stone-500">Pembaruan APK mempertahankan data aplikasi selama APK baru memakai identitas paket dan tanda tangan digital yang sama. Android tetap meminta persetujuan instalasi; website tidak memasang pembaruan secara diam-diam.</p>
+      </section>
+      <p class="mt-6 text-center text-xs text-stone-500">Unduhan resmi Mider • <a href="mailto:admin@mider.my.id" class="font-semibold text-red-800">Hubungi Admin</a></p>
+    </div>
+  </main>
+  <script>
+    const API_URL = 'https://api.github.com/repos/seruitapps-svg/mider-downloads/releases/latest';
+    const LEGACY_APK_URL = 'https://raw.githubusercontent.com/seruitapps-svg/mider-downloads/main/mider.apk';
+    const el = (id) => document.getElementById(id);
+    const formatSize = (bytes) => {
+      if (!Number.isFinite(bytes) || bytes <= 0) return 'Tidak tersedia';
+      return bytes >= 1048576 ? (bytes / 1048576).toFixed(2) + ' MB' : (bytes / 1024).toFixed(0) + ' KB';
+    };
+    const formatDate = (value) => {
+      if (!value) return 'Tidak tersedia';
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? 'Tidak tersedia' : new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(date);
+    };
+    async function loadLatestRelease() {
+      const button = el('refresh-button');
+      button.disabled = true;
+      button.textContent = 'Memeriksa…';
+      el('release-status').textContent = 'Menghubungkan ke GitHub';
+      el('fallback-warning').classList.add('hidden');
+      try {
+        const response = await fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+        if (!response.ok) throw new Error('Belum ada rilis publik yang dapat dibaca (HTTP ' + response.status + ').');
+        const release = await response.json();
+        const apk = (release.assets || []).find(asset => asset.name.toLowerCase() === 'mider.apk')
+          || (release.assets || []).find(asset => asset.name.toLowerCase().endsWith('.apk'));
+        if (!apk || !apk.browser_download_url) throw new Error('Rilis ditemukan, tetapi belum memiliki file APK. Tambahkan mider.apk pada bagian Assets GitHub Release.');
+        el('version').textContent = release.tag_name || release.name || 'Versi tidak tercantum';
+        el('release-date').textContent = formatDate(release.published_at);
+        el('apk-size').textContent = formatSize(apk.size);
+        el('release-notes').textContent = (release.body || '').trim() || 'Tidak ada catatan perubahan pada rilis ini.';
+        el('download-button').href = apk.browser_download_url;
+        el('download-button').setAttribute('download', apk.name);
+        el('release-status').textContent = release.prerelease ? 'Pra-rilis' : 'Rilis stabil';
+        el('download-help').textContent = 'File yang diunduh: ' + apk.name + '. Setelah unduhan selesai, buka file APK dan ikuti konfirmasi instalasi Android.';
+      } catch (error) {
+        el('version').textContent = 'Informasi rilis belum tersedia';
+        el('release-date').textContent = '—';
+        el('apk-size').textContent = '—';
+        el('release-notes').textContent = 'Informasi versi dan catatan perubahan belum dapat dimuat dari GitHub Releases.';
+        el('release-status').textContent = 'Perlu konfigurasi rilis';
+        el('download-button').href = LEGACY_APK_URL;
+        el('download-button').removeAttribute('download');
+        el('fallback-warning').textContent = error.message + ' Tombol unduh sementara menggunakan file APK lama yang sudah tersedia. Versinya tidak dapat dipastikan dari metadata rilis.';
+        el('fallback-warning').classList.remove('hidden');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Periksa lagi';
+      }
+    }
+    el('refresh-button').addEventListener('click', loadLatestRelease);
+    loadLatestRelease();
+  </script>
+</body>
+</html>
