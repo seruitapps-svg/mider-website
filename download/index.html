@@ -54,7 +54,7 @@
           <div id="fallback-warning" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-relaxed text-amber-950"></div>
           <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
             <button id="refresh-button" type="button" class="font-bold text-red-800 hover:underline">Periksa lagi</button>
-            <a href="https://github.com/seruitapps-svg/mider-downloads/releases" target="_blank" rel="noopener noreferrer" class="font-semibold text-stone-600 hover:text-red-800">Riwayat semua versi ↗</a>
+            <span class="text-xs font-semibold text-stone-500">Pusat unduhan resmi Mider</span>
           </div>
         </div>
       </section>
@@ -72,8 +72,8 @@
     </div>
   </main>
   <script>
-    const API_URL = 'https://api.github.com/repos/seruitapps-svg/mider-downloads/releases/latest';
-    const LEGACY_APK_URL = 'https://raw.githubusercontent.com/seruitapps-svg/mider-downloads/main/mider.apk';
+    const API_URL = '/api/mider-release';
+    const DOWNLOAD_URL = '/download/apk';
     const el = (id) => document.getElementById(id);
     const formatSize = (bytes) => {
       if (!Number.isFinite(bytes) || bytes <= 0) return 'Tidak tersedia';
@@ -101,9 +101,11 @@
         el('release-date').textContent = formatDate(release.published_at);
         el('apk-size').textContent = formatSize(apk.size);
         el('release-notes').textContent = (release.body || '').trim() || 'Tidak ada catatan perubahan pada rilis ini.';
-        el('download-button').href = apk.browser_download_url;
-        el('download-button').setAttribute('download', apk.name);
-        el('release-status').textContent = release.prerelease ? 'Pra-rilis' : 'Rilis stabil';
+        el('download-button').href = DOWNLOAD_URL;
+        el('download-button').removeAttribute('download');
+        el('release-status').textContent = release.prerelease ? 'Rilis terbaru' : 'Rilis stabil';
+        el('download-button').removeAttribute('aria-disabled');
+        el('download-button').classList.remove('pointer-events-none', 'opacity-50');
         el('download-help').textContent = 'File yang diunduh: ' + apk.name + '. Setelah unduhan selesai, buka file APK dan ikuti konfirmasi instalasi Android.';
       } catch (error) {
         el('version').textContent = 'Informasi rilis belum tersedia';
@@ -111,9 +113,10 @@
         el('apk-size').textContent = '—';
         el('release-notes').textContent = 'Informasi versi dan catatan perubahan belum dapat dimuat dari GitHub Releases.';
         el('release-status').textContent = 'Perlu konfigurasi rilis';
-        el('download-button').href = LEGACY_APK_URL;
-        el('download-button').removeAttribute('download');
-        el('fallback-warning').textContent = error.message + ' Tombol unduh sementara menggunakan file APK lama yang sudah tersedia. Versinya tidak dapat dipastikan dari metadata rilis.';
+        el('download-button').removeAttribute('href');
+        el('download-button').setAttribute('aria-disabled', 'true');
+        el('download-button').classList.add('pointer-events-none', 'opacity-50');
+        el('fallback-warning').textContent = 'Unduhan sementara dinonaktifkan karena data rilis terbaru belum dapat diverifikasi. Silakan periksa kembali beberapa saat lagi.';
         el('fallback-warning').classList.remove('hidden');
       } finally {
         button.disabled = false;
